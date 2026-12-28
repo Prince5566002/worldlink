@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORLDLINK - Connect With The World</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #17233c;
+    }
+    header {
+      background: #10264d;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { color: #cbd8f2; }
+    main {
+      max-width: 850px;
+      margin: 45px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h2 { font-size: 30px; }
+    .search {
+      display: flex;
+      gap: 8px;
+      margin: 25px auto;
+      max-width: 550px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #ccd3df;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      background: #1769e0;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-weight: bold;
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 35px;
+    }
+    .category {
+      background: white;
+      padding: 22px 10px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #65718a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WORLDLINK 🌍</h1>
+    <p>One world. Many services. One connection.</p>
+  </header>
+
+  <main>
+    <h2>Find the right professional anywhere.</h2>
+    <p>Connect with skilled professionals and discover services around the world.</p>
+
+    <div class="search">
+      <input id="service" placeholder="What service do you need?">
+      <button onclick="searchService()">Search</button>
+    </div>
+
+    <h2>Explore Services</h2>
+
+    <div class="categories">
+      <div class="category">⚡ Electrical Services</div>
+      <div class="category">💻 Technology</div>
+      <div class="category">🎨 Design</div>
+      <div class="category">🏗️ Construction</div>
+      <div class="category">📸 Photography</div>
+      <div class="category">📚 Education</div>
+      <div class="category">📈 Business</div>
+      <div class="category">🔧 Repairs</div>
+    </div>
+  </main>
+
+  <footer>© 2026 WORLDLINK. Connecting the world.</footer>
+
+  <script>
+    function searchService() {
+      const value = document.getElementById("service").value.trim();
+      if (value) {
+        alert("You searched for: " + value);
+      } else {
+        alert("Please enter a service.");
+      }
+    }
+  </script>
+</body>
+</html>
