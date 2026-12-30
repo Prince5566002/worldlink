@@ -2,113 +2,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WORLDLINK - Connect With The World</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #17233c;
-    }
-    header {
-      background: #10264d;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    header p { color: #cbd8f2; }
-    main {
-      max-width: 850px;
-      margin: 45px auto;
-      padding: 20px;
-      text-align: center;
-    }
-    h2 { font-size: 30px; }
-    .search {
-      display: flex;
-      gap: 8px;
-      margin: 25px auto;
-      max-width: 550px;
-    }
-    input {
-      flex: 1;
-      min-width: 0;
-      padding: 15px;
-      border: 1px solid #ccd3df;
-      border-radius: 8px;
-      font-size: 15px;
-    }
-    button {
-      background: #1769e0;
-      color: white;
-      border: 0;
-      border-radius: 8px;
-      padding: 14px 18px;
-      font-weight: bold;
-    }
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 35px;
-    }
-    .category {
-      background: white;
-      padding: 22px 10px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #0000000d;
-    }
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #65718a;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264d">
+<title>WORLDLINK — Find trusted professionals worldwide</title>
+<style>
+:root{--navy:#10264d;--blue:#1769e0;--ink:#17233c;--muted:#64748b;--bg:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 20px}
+.topbar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:800;letter-spacing:.4px}
+.logo span{font-size:24px}
+nav{display:flex;gap:16px;align-items:center}
+nav a{color:#e8efff;text-decoration:none;font-size:14px}
+.nav-cta{background:#fff;color:var(--navy);padding:10px 14px;border-radius:9px;font-weight:700}
+.hero{background:linear-gradient(135deg,#10264d,#173e79);color:white;padding:58px 20px 64px;text-align:center}
+.hero-inner{max-width:760px;margin:auto}
+.eyebrow{color:#bcd2ff;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.12;margin:13px 0}
+.hero p{font-size:17px;line-height:1.6;color:#d8e4ff;margin:0 auto 26px;max-width:620px}
+.search{display:flex;gap:9px;max-width:650px;margin:auto;background:#fff;padding:7px;border-radius:13px;box-shadow:0 12px 30px #071a3b44}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px 12px;font-size:16px;color:var(--ink)}
+button{border:0;cursor:pointer;font-weight:700}
+.search button{background:var(--blue);color:white;padding:0 23px;border-radius:9px;font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:38px 20px 60px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+h2{font-size:27px;margin:0 0 6px}
+.section-head p{color:var(--muted);margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.category{background:#fff;border:1px solid #e7ebf2;border-radius:14px;padding:19px 14px;text-align:left;display:flex;align-items:center;gap:12px;min-height:88px;color:var(--ink);box-shadow:0 4px 14px #12284b08;transition:.18s}
+.category:hover,.category:focus{border-color:#8bb5f5;transform:translateY(-2px)}
+.emoji{width:43px;height:43px;border-radius:12px;background:#edf4ff;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.category strong{display:block;font-size:14px}
+.category small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.results{margin-top:35px;background:#fff;border:1px solid #e7ebf2;border-radius:15px;padding:22px}
+.results h2{font-size:21px}
+#resultText{color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:44px 16px 48px}main{padding:30px 16px 45px}nav a:not(.nav-cta){display:none}}
+@media(max-width:380px){.search{gap:4px}.search button{padding:0 14px}.category{padding:14px 10px;gap:8px}.emoji{width:36px;height:36px}}
+footer{background:#0b1d3a;color:#c9d5eb;text-align:center;padding:25px 16px;font-size:13px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>WORLDLINK 🌍</h1>
-    <p>One world. Many services. One connection.</p>
-  </header>
-
-  <main>
-    <h2>Find the right professional anywhere.</h2>
-    <p>Connect with skilled professionals and discover services around the world.</p>
-
-    <div class="search">
-      <input id="service" placeholder="What service do you need?">
-      <button onclick="searchService()">Search</button>
-    </div>
-
-    <h2>Explore Services</h2>
-
-    <div class="categories">
-      <div class="category">⚡ Electrical Services</div>
-      <div class="category">💻 Technology</div>
-      <div class="category">🎨 Design</div>
-      <div class="category">🏗️ Construction</div>
-      <div class="category">📸 Photography</div>
-      <div class="category">📚 Education</div>
-      <div class="category">📈 Business</div>
-      <div class="category">🔧 Repairs</div>
-    </div>
-  </main>
-
-  <footer>© 2026 WORLDLINK. Connecting the world.</footer>
-
-  <script>
-    function searchService() {
-      const value = document.getElementById("service").value.trim();
-      if (value) {
-        alert("You searched for: " + value);
-      } else {
-        alert("Please enter a service.");
-      }
-    }
-  </script>
+<header>
+<div class="topbar">
+<div class="logo">WORLDLINK <span>🌍</span></div>
+<nav><a href="#services">Explore services</a><a class="nav-cta" href="#join">Join WORLDLINK</a></nav>
+</div>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">One world. Many services. One connection.</div>
+<h1>Find the right professional, anywhere.</h1>
+<p>Discover skilled people and services around the world. Search by profession or explore a category to get started.</p>
+<form class="search" id="searchForm">
+<input id="serviceSearch" type="search" placeholder="What service do you need?" aria-label="Search services">
+<button type="submit">Search</button>
+</form>
+</div>
+</section>
+<main id="services">
+<div class="section-head">
+<div><h2>Explore services</h2><p>Choose a category to explore professional services.</p></div>
+</div>
+<div class="grid" id="categories">
+<button class="category" data-name="Electrical Services"><span class="emoji">⚡</span><span><strong>Electrical Services</strong><small>Electricians and technicians</small></span></button>
+<button class="category" data-name="Technology"><span class="emoji">💻</span><span><strong>Technology</strong><small>IT, software and support</small></span></button>
+<button class="category" data-name="Design"><span class="emoji">🎨</span><span><strong>Design</strong><small>Graphic and product design</small></span></button>
+<button class="category" data-name="Construction"><span class="emoji">🏗️</span><span><strong>Construction</strong><small>Building and skilled trades</small></span></button>
+<button class="category" data-name="Photography"><span class="emoji">📸</span><span><strong>Photography</strong><small>Photo and video services</small></span></button>
+<button class="category" data-name="Education"><span class="emoji">📚</span><span><strong>Education</strong><small>Tutors and training</small></span></button>
+<button class="category" data-name="Business"><span class="emoji">📈</span><span><strong>Business</strong><small>Consulting and administration</small></span></button>
+<button class="category" data-name="Repairs"><span class="emoji">🔧</span><span><strong>Repairs</strong><small>Maintenance and repair</small></span></button>
+<button class="category" data-name="Cleaning"><span class="emoji">🧹</span><span><strong>Cleaning</strong><small>Home and office cleaning</small></span></button>
+<button class="category" data-name="Beauty and Wellness"><span class="emoji">✨</span><span><strong>Beauty & Wellness</strong><small>Personal care services</small></span></button>
+<button class="category" data-name="Transport"><span class="emoji">🚚</span><span><strong>Transport</strong><small>Delivery and logistics</small></span></button>
+<button class="category" data-name="Legal Services"><span class="emoji">⚖️</span><span><strong>Legal Services</strong><small>Legal professionals</small></span></button>
+</div>
+<section class="results" id="results" aria-live="polite">
+<h2 id="resultTitle">Welcome to WORLDLINK</h2>
+<p id="resultText">Search for a service or choose a category above. Professional profiles and live listings will be added next.</p>
+</section>
+<section class="results" id="join">
+<h2>Are you a professional?</h2>
+<p id="resultText">WORLDLINK is being built to help professionals connect with customers worldwide. Professional registration and service publishing are coming in the next development stage.</p>
+</section>
+</main>
+<footer>© 2026 WORLDLINK. One world. Many services. One connection.</footer>
+<script>
+const input=document.getElementById('serviceSearch');
+const title=document.getElementById('resultTitle');
+const text=document.getElementById('resultText');
+function showSearch(term){
+const clean=term.trim();
+if(!clean){title.textContent='What service do you need?';text.textContent='Enter a service or profession to search.';return;}
+title.textContent='Your search: '+clean;
+text.textContent='Your search has been entered. Live professional listings will appear here after provider accounts and the marketplace database are connected.';
+document.getElementById('results').scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();showSearch(input.value);});
+document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>showSearch(button.dataset.name)));
+</script>
 </body>
 </html>
